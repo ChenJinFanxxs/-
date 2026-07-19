@@ -9,8 +9,15 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const requiredFiles = [
   "index.html",
   "404.html",
-  "privacy/index.html",
+  "about/index.html",
+  "projects/index.html",
+  "projects/xianyu/index.html",
   "projects/shenzhou/index.html",
+  "projects/campus/index.html",
+  "reading/index.html",
+  "life/index.html",
+  "journal/index.html",
+  "privacy/index.html",
   "robots.txt",
   "sitemap.xml",
 ];
@@ -28,41 +35,20 @@ const forbiddenHosts = [
   "user-images.githubusercontent.com",
 ];
 
-test("static export contains every public route", () => {
+test("static export contains every V2 public route", () => {
   for (const file of requiredFiles) {
-    assert.doesNotThrow(
-      () => readFileSync(join(outDir, file)),
-      `Missing static export file: out/${file}`,
-    );
+    assert.doesNotThrow(() => readFileSync(join(outDir, file)), `Missing static export file: out/${file}`);
   }
 });
 
 test("home page uses the configured GitHub Pages subpath", () => {
   const html = readFileSync(join(outDir, "index.html"), "utf8");
   assert.match(html, /小丑鱼/);
-  assert.ok(
-    html.includes(`${basePath}/_next/`),
-    `Expected Next.js assets to use ${basePath || "/"} as their base path`,
-  );
-  assert.ok(
-    html.includes(`${basePath}/media/approved/`),
-    `Expected local media to use ${basePath || "/"} as their base path`,
-  );
+  assert.ok(html.includes(`${basePath}/_next/`), `Expected Next.js assets to use ${basePath || "/"} as their base path`);
+  assert.ok(html.includes(`${basePath}/media/`), `Expected local media to use ${basePath || "/"} as their base path`);
 });
 
 test("exported HTML has no forbidden remote runtime dependency", () => {
-  const htmlFiles = [
-    "index.html",
-    "404.html",
-    "privacy/index.html",
-    "projects/shenzhou/index.html",
-  ];
-  const html = htmlFiles
-    .map((file) => readFileSync(join(outDir, file), "utf8"))
-    .join("\n")
-    .toLowerCase();
-
-  for (const host of forbiddenHosts) {
-    assert.equal(html.includes(host), false, `Forbidden remote host found: ${host}`);
-  }
+  const html = requiredFiles.filter((file) => file.endsWith(".html")).map((file) => readFileSync(join(outDir, file), "utf8")).join("\n").toLowerCase();
+  for (const host of forbiddenHosts) assert.equal(html.includes(host), false, `Forbidden remote host found: ${host}`);
 });

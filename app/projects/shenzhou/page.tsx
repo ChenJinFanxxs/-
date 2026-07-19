@@ -1,126 +1,70 @@
-"use client";
-
-import Link from "next/link";
-import { Reveal, ScrollProgress } from "@/src/components/motion-kit";
-import { SiteNav } from "@/src/components/site-nav";
+import Image from "next/image";
+import { Reveal } from "@/src/components/v2-motion";
+import { PageHero, SectionMarker, SiteFooter, SiteShell } from "@/src/components/v2-shell";
 import { shenzhou } from "@/src/data/shenzhou";
+import { withBasePath } from "@/src/lib/paths";
 
 export default function ShenzhouProjectPage() {
   return (
-    <main className="project-page">
-      <ScrollProgress />
-      <SiteNav />
-      <header className="project-hero">
-        <div className="project-hero-grid" aria-hidden="true" />
-        <Reveal>
-          <p className="eyebrow">CASE STUDY · 2026 / ITERATING</p>
-          <h1>神舟<br /><span>PROJECT</span></h1>
-        </Reveal>
-        <Reveal className="project-hero-intro" delay={0.12}>
-          <p>{shenzhou.subtitle}</p>
-          <strong>{shenzhou.overview}</strong>
-          <div className="project-hero-meta">
-            <span>ROLE / 发起与体系设计</span>
-            <span>MODE / 小规模验证</span>
-            <span>STATUS / 持续迭代</span>
+    <SiteShell>
+      <main className="archive-page case-page shenzhou-v2">
+        <PageHero
+          eyebrow="CASE 03 / SHENZHOU"
+          title={<>从个人经验，<br />到一套实践航线。</>}
+          intro={shenzhou.overview}
+          meta={["ROLE / 发起与体系设计", "STATUS / 小规模验证", "7 DAYS + 90 DAYS"]}
+          tone="navy"
+          media={<Image src={withBasePath("/media/v2/editing-studio.webp")} alt="神舟项目内容工作台" width={1260} height={1680} priority unoptimized />}
+        />
+
+        <section className="archive-section shenzhou-origin">
+          <SectionMarker number="01" label="ORIGIN / 为什么开始" />
+          <div className="case-copy-grid"><h2>信息很多，<br />行动证据很少。</h2><p>{shenzhou.origin}</p></div>
+          <div className="principle-cells">{shenzhou.principles.map((item, index) => <span key={item}><i>0{index + 1}</i>{item}</span>)}</div>
+        </section>
+
+        <section className="archive-section shenzhou-stages">
+          <SectionMarker number="02" label="SYSTEM / 三段成长体系" light />
+          <div className="stage-cards">
+            {shenzhou.stages.map((stage) => (
+              <Reveal className="stage-card" key={stage.code}>
+                <div><span>{stage.code}</span><small>{stage.duration}</small></div>
+                <h2>{stage.name}</h2><p>{stage.summary}</p>
+              </Reveal>
+            ))}
           </div>
-        </Reveal>
-      </header>
+        </section>
 
-      <section className="case-section case-origin" aria-labelledby="origin-title">
-        <div className="case-label">01 / ORIGIN</div>
-        <Reveal>
-          <h2 id="origin-title">为什么发起</h2>
-          <p className="case-lead">{shenzhou.origin}</p>
-        </Reveal>
-        <Reveal className="principle-strip" delay={0.12}>
-          {shenzhou.principles.map((item, index) => (
-            <div key={item}><span>0{index + 1}</span><b>{item}</b></div>
-          ))}
-        </Reveal>
-      </section>
+        <section className="archive-section seven-day-route">
+          <SectionMarker number="03" label="7 DAYS / 最小验证" />
+          <div className="case-copy-grid"><h2>先完成一次，<br />再讨论规模。</h2><p>七天启航把注意力放在一个项目和一次公开行动上。它不是速成挑战，也不承诺收益。</p></div>
+          <div className="route-nodes">{shenzhou.sevenDays.map(([day, action]) => <div key={day}><span>{day}</span><b>{action}</b></div>)}</div>
+        </section>
 
-      <section className="case-section case-stages" aria-labelledby="stages-title">
-        <div className="case-label">02 / ARCHITECTURE</div>
-        <Reveal><h2 id="stages-title">三个成长阶段</h2></Reveal>
-        <div className="stage-grid">
-          {shenzhou.stages.map((stage, index) => (
-            <Reveal className="stage" key={stage.name} delay={index * 0.1}>
-              <div className="stage-code">{stage.code}</div>
-              <p className="eyebrow">{stage.duration}</p>
-              <h3>{stage.name}</h3>
-              <p>{stage.summary}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="case-section seven-days" aria-labelledby="seven-title">
-        <div className="case-label">03 / 7-DAY ROUTE</div>
-        <div className="case-heading-grid">
-          <Reveal><h2 id="seven-title">先完成一次<br />最小闭环</h2></Reveal>
-          <Reveal delay={0.12}><p>七天不是速成，而是把“我想做”改写成八个能够被验证的动作。</p></Reveal>
-        </div>
-        <div className="day-route" role="list">
-          {shenzhou.sevenDays.map(([day, action], index) => (
-            <Reveal className="day-node" key={day} delay={Math.min(index * .05, .25)}>
-              <span>{day}</span>
-              <b>{action}</b>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="case-section ninety-days" aria-labelledby="ninety-title">
-        <div className="case-label">04 / 90-DAY ROUTE</div>
-        <Reveal><h2 id="ninety-title">把偶然的行动，<br />变成自己的方法。</h2></Reveal>
-        <div className="phase-table" role="table" aria-label="神舟九十天项目路线">
-          <div className="phase-row phase-head" role="row">
-            <span role="columnheader">阶段</span><span role="columnheader">核心动作</span><span role="columnheader">行动证据</span>
+        <section className="archive-section ninety-day-route">
+          <SectionMarker number="04" label="90 DAYS / 持续实践" light />
+          <div className="phase-rows">
+            {shenzhou.ninetyDays.map((phase) => (
+              <article key={phase.period}>
+                <span>{phase.period}</span><h2>{phase.name}</h2><p>{phase.action}</p><div><small>行动证据</small><b>{phase.evidence}</b></div>
+              </article>
+            ))}
           </div>
-          {shenzhou.ninetyDays.map((phase) => (
-            <Reveal className="phase-row" key={phase.period}>
-              <div role="cell"><small>{phase.period}</small><b>{phase.name}</b></div>
-              <p role="cell">{phase.action}</p>
-              <p role="cell">{phase.evidence}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        </section>
 
-      <section className="case-section cadence-section" aria-labelledby="cadence-title">
-        <div className="case-label">05 / DELIVERY RHYTHM</div>
-        <div className="case-heading-grid">
-          <Reveal><h2 id="cadence-title">固定节奏，<br />持续复盘。</h2></Reveal>
-          <Reveal delay={0.12}><p>神舟把陪伴拆成固定动作，避免无边界私聊，也让每一次反馈都围绕真实项目发生。</p></Reveal>
-        </div>
-        <div className="cadence-grid">
-          {shenzhou.cadence.map(([day, action]) => (
-            <Reveal className="cadence-item" key={day}>
-              <span>{day}</span><p>{action}</p>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+        <section className="archive-section shenzhou-cadence">
+          <SectionMarker number="05" label="CADENCE / 交付节奏与边界" />
+          <div className="cadence-v2">{shenzhou.cadence.map(([time, action]) => <div key={time}><span>{time}</span><p>{action}</p></div>)}</div>
+          <div className="boundary-v2"><h2>公开说明</h2>{shenzhou.boundaries.map((item) => <span key={item}>{item}</span>)}</div>
+        </section>
 
-      <section className="case-section reflection-section" aria-labelledby="reflection-title">
-        <div className="case-label">06 / BOUNDARIES & REFLECTION</div>
-        <div className="reflection-grid">
-          <Reveal>
-            <h2 id="reflection-title">不把项目包装成答案</h2>
-            <blockquote>“第一轮先用少量真实参与者跑通，再根据完成率和问题库继续迭代。”</blockquote>
-          </Reveal>
-          <Reveal className="boundary-list" delay={0.12}>
-            <p className="eyebrow">明确边界</p>
-            {shenzhou.boundaries.map((item) => <span key={item}>{item}</span>)}
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="case-back">
-        <p>END OF LOG / SHENZHOU 2026</p>
-        <Link className="button button-primary" href="/">返回个人主页 <span aria-hidden="true">↖</span></Link>
-      </section>
-    </main>
+        <section className="archive-section shenzhou-evidence">
+          <SectionMarker number="06" label="CURRENT STATE / 仍在验证" />
+          <div className="case-copy-grid"><h2>现在更重要的，<br />不是做大。</h2><p>下一阶段要验证的是少量真实参与者的完成率、卡点、问题库与交付节奏。当前页面只说明方法，不把方案写成销售承诺。</p></div>
+          <div className="shenzhou-media"><Image src={withBasePath("/media/v2/reading-project-desk.webp")} alt="项目阅读与内容工作桌面" width={1260} height={1680} unoptimized /><Image src={withBasePath("/media/approved/project-books-workbench.webp")} alt="书籍与项目工作台" width={1000} height={760} unoptimized /></div>
+        </section>
+      </main>
+      <SiteFooter />
+    </SiteShell>
   );
 }
