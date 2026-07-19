@@ -1,0 +1,28 @@
+# Dependencies and package-manager state
+/node_modules/
+/.pnpm-store/
+
+# Next.js static build output
+/.next/
+/out/
+
+# Tests and TypeScript
+/coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+
+# Private source materials and review artifacts
+/materials/raw/
+/materials/review/
+
+# Local tooling and logs
+.codex-dev*.log
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
