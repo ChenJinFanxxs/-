@@ -134,7 +134,7 @@ export const assetManifest: AssetManifestItem[] = [
     thirdParties: true,
     needsAuthorization: false,
     publicAllowed: true,
-    outputName: "life-birthday-cake.webp",
+    outputName: "birthday-cake-pink.webp",
     status: "used",
   },
   {

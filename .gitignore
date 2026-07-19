@@ -22,6 +22,8 @@ next-env.d.ts
 /materials/review/
 
 # Local tooling and logs
+/.playwright-cli/
+/output/
 .codex-dev*.log
 npm-debug.log*
 pnpm-debug.log*

@@ -76,7 +76,7 @@ export const timeline: TimelineEvent[] = [
     title: "从十八岁走向十九岁",
     summary: "和朋友一起告别密集而灿烂的一年，感谢那些陪自己见证成长的人。",
     reflection: "急过、迷过，也在很多个夜晚承受成长的重量；但我仍在对的路上。",
-    media: "/media/approved/life-birthday-cake.webp",
+    media: "/media/approved/birthday-cake-pink.webp",
     category: "life",
     featured: true,
     source: "朋友圈公开文字",
