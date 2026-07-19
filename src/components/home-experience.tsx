@@ -286,7 +286,7 @@ export function HomeExperience() {
               <p>我还在路上，也愿意听见不同的路径。</p>
               <h2 id="contact-title">如果你也在做项目、读书或认真生活，<br />也许我们可以认识一下。</h2>
               <div>
-                <span>联系方式待本人确认后公开</span>
+                <span className="contact-wechat">微信 · <strong>CyrusYang200761</strong></span>
                 <Link className="v2-text-link" href="/privacy/">查看隐私与素材说明 <span>↗</span></Link>
               </div>
             </Reveal>

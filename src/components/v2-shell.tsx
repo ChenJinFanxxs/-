@@ -127,6 +127,7 @@ export function SiteFooter() {
       <div><span>GROWTH ARCHIVE</span><b>小丑鱼 / 孙傲阳</b></div>
       <p>一个仍在尝试、行动、记录、学习和生活的年轻人。</p>
       <div className="v2-footer-links">
+        <span>微信 · CyrusYang200761</span>
         <Link href="/privacy/">隐私与素材说明</Link>
         <Link href="/">返回入口</Link>
       </div>
